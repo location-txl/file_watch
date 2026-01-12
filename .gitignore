@@ -17,6 +17,11 @@ coverage.txt
 __debug_bin
 .air.toml
 
+# 本地 Go 缓存（本仓库内运行 go 命令时可能生成）
+.gocache/
+.gomodcache/
+.gopath/
+
 # 依赖（如你需要提交 vendor，请删除这一行）
 vendor/
 
