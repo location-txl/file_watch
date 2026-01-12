@@ -8,6 +8,23 @@
 go build -o dir_watch .
 ```
 
+## 开发：提交前自动格式化（git hook）
+
+本仓库提供可版本化的 `pre-commit` hook：在 `git commit` 前对**已暂存**的 Go 文件执行格式化（使用 `gofmt`），并自动重新暂存，避免污染未暂存改动。
+
+安装方式（仓库内执行一次即可）：
+
+```bash
+./scripts/install-githooks.sh
+```
+
+等价于：
+
+```bash
+git config core.hooksPath .githooks
+chmod +x .githooks/pre-commit
+```
+
 ## 用法
 
 ```bash
@@ -44,4 +61,3 @@ go build -o dir_watch .
 
 - 默认递归监听（`-recursive=true`）
 - 默认跟随符号链接目录做递归遍历（`-follow-symlinks=true`），并自动做循环检测以避免无限递归
-

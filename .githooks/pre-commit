@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 只格式化“已暂存”的 Go 文件，避免波及未暂存改动。
+
+if ! command -v gofmt >/dev/null 2>&1; then
+  echo "pre-commit: 未找到 gofmt，跳过格式化（请先安装 Go 工具链）" >&2
+  exit 0
+fi
+
+staged_go_files=()
+while IFS= read -r -d '' f; do
+  staged_go_files+=("$f")
+done < <(git diff --cached --name-only -z --diff-filter=ACMR -- '*.go')
+
+if [ "${#staged_go_files[@]}" -eq 0 ]; then
+  exit 0
+fi
+
+gofmt -w -- "${staged_go_files[@]}"
+git add -- "${staged_go_files[@]}"
+
