@@ -1,0 +1,32 @@
+# Go 编译产物
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# 覆盖率/性能分析
+coverage.out
+coverage.txt
+*.coverprofile
+*.prof
+
+# Go 工具与调试
+__debug_bin
+.air.toml
+
+# 依赖（如你需要提交 vendor，请删除这一行）
+vendor/
+
+# 编辑器/IDE
+.idea/
+.vscode/
+
+# 操作系统杂项
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
